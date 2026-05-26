@@ -5,10 +5,6 @@ import java.util.List;
 import com.msedcl.main.entity.Employee;
 import com.msedcl.main.repository.EmployeeRepository;
 import com.msedcl.main.repository.EmployeeRepositoryImpl;
-import com.msedcl.main.util.HibernateUtil;
-
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.EntityTransaction;
 
 
 public class EmployeeServiceImpl implements EmployeeService {

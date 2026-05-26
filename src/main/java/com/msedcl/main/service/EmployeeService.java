@@ -2,8 +2,11 @@ package com.msedcl.main.service;
 
 import java.util.List;
 
+import org.springframework.stereotype.Service;
+
 import com.msedcl.main.entity.Employee;
 
+@Service
 public interface EmployeeService {
 	Employee addNewEmployee(Employee employee);
 	Employee updateEmployee(Employee employee);
