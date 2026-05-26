@@ -6,7 +6,6 @@ import org.springframework.stereotype.Service;
 
 import com.msedcl.main.entity.Employee;
 
-@Service
 public interface EmployeeService {
 	Employee addNewEmployee(Employee employee);
 	Employee updateEmployee(Employee employee);

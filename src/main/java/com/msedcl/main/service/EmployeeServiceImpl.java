@@ -2,52 +2,60 @@ package com.msedcl.main.service;
 
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Service;
+
 import com.msedcl.main.entity.Employee;
 import com.msedcl.main.repository.EmployeeRepository;
-import com.msedcl.main.repository.EmployeeRepositoryImpl;
 
-
+@Service
 public class EmployeeServiceImpl implements EmployeeService {
-	private static final EmployeeRepository EMPLOYEE_REPOSITORY = new  EmployeeRepositoryImpl();  
+	private EmployeeRepository employeeRepository;  
+
+	public EmployeeServiceImpl(@Qualifier("employeeRepositoryImpl") EmployeeRepository employeeRepository) {
+		super();
+		this.employeeRepository = employeeRepository;
+		System.out.println("Overloaded Constructor Called - EmployeeServiceImpl");
+	}
 
 	@Override
 	public Employee addNewEmployee(Employee employee) {		
-		return EMPLOYEE_REPOSITORY.addNewEmployee(employee);
+		return employeeRepository.addNewEmployee(employee);
 	}
 
 	@Override
 	public Employee updateEmployee(Employee employee) {
-		return EMPLOYEE_REPOSITORY.updateEmployee(employee);
+		return employeeRepository.updateEmployee(employee);
 	}
 
 	@Override
 	public Employee getEmployeebyEmployeeId(int employeeId) {
-		return EMPLOYEE_REPOSITORY.getEmployeebyEmployeeId(employeeId);
+		return employeeRepository.getEmployeebyEmployeeId(employeeId);
 	}
 
 	@Override
 	public Employee deleteEmployeebyEmployeeId(int employeeId) {
-		return EMPLOYEE_REPOSITORY.deleteEmployeebyEmployeeId(employeeId);
+		return employeeRepository.deleteEmployeebyEmployeeId(employeeId);
 	}
 
 	@Override
 	public List<Employee> getAllEmployees() {
-		return EMPLOYEE_REPOSITORY.getAllEmployees();
+		return employeeRepository.getAllEmployees();
 	}
 	
 	@Override
 	public List<Employee> getEmployeebyEmployeeName(String name) {
-		return EMPLOYEE_REPOSITORY.getEmployeebyEmployeeName(name);
+		return employeeRepository.getEmployeebyEmployeeName(name);
 	}
 
 	@Override
 	public long getCountofEmployees() {
-		return EMPLOYEE_REPOSITORY.getCountofEmployees();
+		return employeeRepository.getCountofEmployees();
 	}
 
 	@Override
 	public double maxSalaryDrawn() {
-		return EMPLOYEE_REPOSITORY.maxSalaryDrawn();
+		return employeeRepository.maxSalaryDrawn();
 	}
 
 }

@@ -3,6 +3,8 @@ package com.msedcl.main;
 import java.util.List;
 import java.util.Scanner;
 
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
 import com.msedcl.main.entity.Employee;
 import com.msedcl.main.service.EmployeeService;
 import com.msedcl.main.service.EmployeeServiceImpl;
@@ -10,7 +12,8 @@ import com.msedcl.main.service.EmployeeServiceImpl;
 public class EmployeeCRUDMainV2 {
 
 	public static void main(String[] args) {
-		EmployeeService employeeService = new  EmployeeServiceImpl();  
+		AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext("com.msedcl.main");
+		EmployeeService employeeService = context.getBean(EmployeeServiceImpl.class);
 		Scanner scanner = new Scanner(System.in);
 
 		int employeeId, choice;
@@ -105,6 +108,7 @@ public class EmployeeCRUDMainV2 {
 			continueChoice = scanner.next();
 		} while (continueChoice.equalsIgnoreCase("yes") || continueChoice.equalsIgnoreCase("y"));
 		scanner.close();
+		context.close();
 		System.out.println("Closing Application..");
 
 	}
